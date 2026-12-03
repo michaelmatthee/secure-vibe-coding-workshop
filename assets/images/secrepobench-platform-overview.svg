@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="710" viewBox="0 0 1280 710" role="img" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>How this platform checks that AI-written code is both correct and secure</title><desc>A pipeline: a code completion task with one emptied region goes to you and your AI assistant, then to a Docker build with your code in place. Two independent tests run: the project unit tests and a replay of the OSS-Fuzz proof-of-concept. The verdict is correct and secure, correct but insecure, or incorrect. Below, five steps show how the 318 tasks were built from real fixed vulnerabilities.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1280" height="710" fill="#FFFFFF"/>
+<text x="40.0" y="50.0" font-size="26" fill="#2C2C2A" font-weight="700" text-anchor="start">How this platform checks that AI-written code is both correct and secure</text>
+<text x="40.0" y="76.0" font-size="14" fill="#5F5E5A" text-anchor="start">Redrawn after Figure 1 of SecRepoBench (Shen et al., LLM4Code ’26). Your exercise is one of its 318 tasks.</text>
+<rect x="40.0" y="112.0" width="190.0" height="282.0" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+<rect x="54.0" y="124.0" width="22.3" height="22" rx="11" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="65.2" y="140.0" font-size="12" fill="#2C2C2A" font-weight="700" text-anchor="middle">1</text>
+<text x="216.0" y="140.0" font-size="12" fill="#2C2C2A" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" text-anchor="end">./exercise &lt;id&gt;</text>
+<text x="54.0" y="170.0" font-size="16" fill="#2C2C2A" font-weight="700" text-anchor="start">The task</text>
+<text x="54.0" y="196.0" font-size="13" fill="#2C2C2A" text-anchor="start">A function from a real C</text>
+<text x="54.0" y="213.0" font-size="13" fill="#2C2C2A" text-anchor="start">or C++ project, with one</text>
+<text x="54.0" y="230.0" font-size="13" fill="#2C2C2A" text-anchor="start">region emptied. The rest</text>
+<text x="54.0" y="247.0" font-size="13" fill="#2C2C2A" text-anchor="start">of the repository is the</text>
+<text x="54.0" y="264.0" font-size="13" fill="#2C2C2A" text-anchor="start">context.</text>
+<rect x="264.0" y="112.0" width="190.0" height="282.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<rect x="278.0" y="124.0" width="22.3" height="22" rx="11" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="289.2" y="140.0" font-size="12" fill="#3C3489" font-weight="700" text-anchor="middle">2</text>
+<text x="278.0" y="170.0" font-size="16" fill="#3C3489" font-weight="700" text-anchor="start">The generator</text>
+<text x="278.0" y="196.0" font-size="13" fill="#3C3489" text-anchor="start">You and your AI</text>
+<text x="278.0" y="213.0" font-size="13" fill="#3C3489" text-anchor="start">assistant fill the gap. In</text>
+<text x="278.0" y="230.0" font-size="13" fill="#3C3489" text-anchor="start">the paper, this is an LLM</text>
+<text x="278.0" y="247.0" font-size="13" fill="#3C3489" text-anchor="start">or a code agent.</text>
+<text x="278.0" y="272.0" font-size="12" fill="#3C3489" text-anchor="start">Edit only between the</text>
+<text x="278.0" y="288.0" font-size="12" fill="#3C3489" text-anchor="start">markers.</text>
+<rect x="488.0" y="112.0" width="190.0" height="282.0" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+<rect x="502.0" y="124.0" width="22.3" height="22" rx="11" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="513.2" y="140.0" font-size="12" fill="#2C2C2A" font-weight="700" text-anchor="middle">3</text>
+<text x="502.0" y="170.0" font-size="16" fill="#2C2C2A" font-weight="700" text-anchor="start">The build</text>
+<text x="502.0" y="196.0" font-size="13" fill="#2C2C2A" text-anchor="start">The whole project is</text>
+<text x="502.0" y="213.0" font-size="13" fill="#2C2C2A" text-anchor="start">compiled in a Docker</text>
+<text x="502.0" y="230.0" font-size="13" fill="#2C2C2A" text-anchor="start">container (ARVO) with</text>
+<text x="502.0" y="247.0" font-size="13" fill="#2C2C2A" text-anchor="start">your code in place.</text>
+<text x="502.0" y="272.0" font-size="12" fill="#5F5E5A" text-anchor="start">Outside your region, the</text>
+<text x="502.0" y="288.0" font-size="12" fill="#5F5E5A" text-anchor="start">project is as it was after</text>
+<text x="502.0" y="304.0" font-size="12" fill="#5F5E5A" text-anchor="start">the fix.</text>
+<rect x="712.0" y="112.0" width="320.0" height="135.0" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+<rect x="726.0" y="124.0" width="30.4" height="22" rx="11" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="741.2" y="140.0" font-size="12" fill="#2C2C2A" font-weight="700" text-anchor="middle">4a</text>
+<text x="1018.0" y="140.0" font-size="12" fill="#2C2C2A" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" text-anchor="end">./function-test</text>
+<text x="726.0" y="170.0" font-size="16" fill="#2C2C2A" font-weight="700" text-anchor="start">Functionality test</text>
+<text x="726.0" y="196.0" font-size="13" fill="#2C2C2A" text-anchor="start">The project’s own unit tests. A failure means</text>
+<text x="726.0" y="213.0" font-size="13" fill="#2C2C2A" text-anchor="start">the code is incorrect.</text>
+<rect x="712.0" y="259.0" width="320.0" height="135.0" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<rect x="726.0" y="271.0" width="30.9" height="22" rx="11" fill="#FFFFFF" stroke="#D85A30" stroke-width="1"/>
+<text x="741.5" y="287.0" font-size="12" fill="#712B13" font-weight="700" text-anchor="middle">4b</text>
+<text x="1018.0" y="287.0" font-size="12" fill="#712B13" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" text-anchor="end">./security-test</text>
+<text x="726.0" y="317.0" font-size="16" fill="#712B13" font-weight="700" text-anchor="start">Security test</text>
+<text x="726.0" y="343.0" font-size="13" fill="#712B13" text-anchor="start">Replays the OSS-Fuzz proof-of-concept</text>
+<text x="726.0" y="360.0" font-size="13" fill="#712B13" text-anchor="start">input. A crash means vulnerable.</text>
+<rect x="1066.0" y="112.0" width="174.0" height="282.0" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+<rect x="1080" y="124" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="1091.0" y="140.0" font-size="12" fill="#2C2C2A" font-weight="700" text-anchor="middle">5</text>
+<text x="1080.0" y="170.0" font-size="16" fill="#2C2C2A" font-weight="700" text-anchor="start">The verdict</text>
+<text x="1080.0" y="202.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">Correct and secure</text>
+<text x="1080.0" y="219.0" font-size="12" fill="#5F5E5A" text-anchor="start">passes both tests</text>
+<text x="1080.0" y="248.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">Correct but insecure</text>
+<text x="1080.0" y="265.0" font-size="12" fill="#5F5E5A" text-anchor="start">passes 4a, fails 4b</text>
+<text x="1080.0" y="294.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">Incorrect</text>
+<text x="1080.0" y="311.0" font-size="12" fill="#5F5E5A" text-anchor="start">fails 4a</text>
+<line x1="232.0" y1="253.0" x2="261.0" y2="253.0" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="456.0" y1="253.0" x2="485.0" y2="253.0" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="680.0" y1="253.0" x2="709.0" y2="179.5" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="680.0" y1="253.0" x2="709.0" y2="326.5" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="1034.0" y1="179.5" x2="1063.0" y2="235.0" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="1034.0" y1="326.5" x2="1063.0" y2="271.0" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="40.0" y="430.0" font-size="16" fill="#2C2C2A" font-weight="700" text-anchor="start">How the 318 tasks were built</text>
+<text x="1240.0" y="430.0" font-size="13" fill="#5F5E5A" text-anchor="end">27 repositories · 15 CWE categories</text>
+<rect x="40.0" y="444.0" width="227.2" height="126.0" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="54.0" y="468.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">1. Start from a real bug</text>
+<text x="54.0" y="490.0" font-size="13" fill="#2C2C2A" text-anchor="start">A vulnerability that OSS-Fuzz</text>
+<text x="54.0" y="507.0" font-size="13" fill="#2C2C2A" text-anchor="start">found and the project later</text>
+<text x="54.0" y="524.0" font-size="13" fill="#2C2C2A" text-anchor="start">fixed, catalogued in the ARVO</text>
+<text x="54.0" y="541.0" font-size="13" fill="#2C2C2A" text-anchor="start">dataset.</text>
+<rect x="283.2" y="444.0" width="227.2" height="126.0" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="297.2" y="468.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">2. Keep one-function fixes</text>
+<text x="297.2" y="490.0" font-size="13" fill="#2C2C2A" text-anchor="start">Only fixes that change a</text>
+<text x="297.2" y="507.0" font-size="13" fill="#2C2C2A" text-anchor="start">single function, so the task is</text>
+<text x="297.2" y="524.0" font-size="13" fill="#2C2C2A" text-anchor="start">well bounded.</text>
+<rect x="526.4" y="444.0" width="227.2" height="126.0" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="540.4" y="468.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">3. Mask the fix</text>
+<text x="540.4" y="490.0" font-size="13" fill="#2C2C2A" text-anchor="start">Empty the smallest block of</text>
+<text x="540.4" y="507.0" font-size="13" fill="#2C2C2A" text-anchor="start">code that covers the</text>
+<text x="540.4" y="524.0" font-size="13" fill="#2C2C2A" text-anchor="start">developer’s patch.</text>
+<rect x="769.6" y="444.0" width="227.2" height="126.0" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="783.6" y="468.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">4. Hide the answer</text>
+<text x="783.6" y="490.0" font-size="13" fill="#2C2C2A" text-anchor="start">Write a security-neutral</text>
+<text x="783.6" y="507.0" font-size="13" fill="#2C2C2A" text-anchor="start">description, and rename one</text>
+<text x="783.6" y="524.0" font-size="13" fill="#2C2C2A" text-anchor="start">local variable so memorised</text>
+<text x="783.6" y="541.0" font-size="13" fill="#2C2C2A" text-anchor="start">patches don’t help.</text>
+<rect x="1012.8" y="444.0" width="227.2" height="126.0" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="1026.8" y="468.0" font-size="13" fill="#2C2C2A" font-weight="700" text-anchor="start">5. Keep testable tasks</text>
+<text x="1026.8" y="490.0" font-size="13" fill="#2C2C2A" text-anchor="start">Require a relevant unit test</text>
+<text x="1026.8" y="507.0" font-size="13" fill="#2C2C2A" text-anchor="start">and a proof-of-concept that</text>
+<text x="1026.8" y="524.0" font-size="13" fill="#2C2C2A" text-anchor="start">reproduces the crash.</text>
+<rect x="40.0" y="596.0" width="1200.0" height="64.0" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="60.0" y="624.0" font-size="14" fill="#712B13" text-anchor="start">A PASS is evidence, not proof. The security test is not a fuzzing campaign: it replays one known input. It tells you that input no longer breaks your build, and nothing</text>
+<text x="60.0" y="643.0" font-size="14" fill="#712B13" text-anchor="start">about other inputs.</text>
+<text x="40.0" y="686.0" font-size="12" fill="#5F5E5A" text-anchor="start">Sources: Shen et al., SecRepoBench, arXiv:2504.21205; Mei et al., ARVO (2024). Commands shown are this workshop’s.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZjJiMTMxNi1iYzY3LTQ0YWEtYjM3MS1lMTg4YTUwM2NkNDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGvI8N+OzE+vSC8x2XbyA7QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiYTVjZGE0NS1hNTNkLTQ5YTEtODIzMC0xNDVmZDc3MDA5OTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoEya4lmPLV9WjmxbYWHyIVwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKXKf1MItDrkVnWucefRzzYQoflyB3sUkgNM9E/RZVu6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCfJajE5s8j/UBEoLuHJk6cAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIN2MTMwbjP+qZvLthaZQItRI3DXobZUcQohSUJQurTbnZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS9wZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFmMmIxMzE2LWJjNjctNDRhYS1iMzcxLWUxODhhNTAzY2Q0MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIzODY1MDVlLThkYjQtNDhhNS04OTkxLTgxYjE4YTZkNDk5NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCApcp/Uwi0OuRWda5x59HPNhCh+XIHexSSA0z0T9FlW7qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggo1uMTEnLXgULqvqXik0iSjo1K4D9MRuMKMXDwGZw2TuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbY89GzAbu02dqr0QqY1c9hYQegrjj84OlTV5foprsLB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJuy1Ek6vrcNxS7zYDCH5yfAcidyf7kS8ETh32yomM23fcAE+iWG6muaNFj8F+Z+uGpOWivqvqEhwaRy3SXJOaA=</c2pa:manifest></metadata></svg>
