@@ -468,37 +468,49 @@ Keep this table handy. You'll reuse it in every exercise.
 
 ### 2.6 Generate a threat model with Copilot
 
-In Copilot Chat (**Interactive** mode, **New Chat**), paste:
+The threat model gets its own file. Only the requirements it produces go into the specification. In Copilot Chat (**Interactive** mode, **New Chat**), paste:
 
 ```text
-Add a threat model and security requirements to #file:specs/001-ex1065/spec.md, based only on #file:exercise.c and that specification. Do not run commands. Do not write or suggest code. Append these three sections to the end of spec.md and leave every other section unchanged:
+Create #file:specs/001-ex1065/threat-model.md for the editable region of #file:exercise.c, based only on that code and on #file:specs/001-ex1065/spec.md. Do not run commands. Do not write or suggest code. Use these sections:
 
-## Threat model
-- We are protecting: the data or state that code after the editable region depends on.
-- An attacker can control: the values reaching the editable region that come from the file being analysed.
-- It must never happen that: an assumption made by later code is violated.
-Fill in each line, citing line numbers from exercise.c.
+## Scope
+One or two sentences: what the editable region does and who calls it.
+
+## Assets
+The data or state that code after the editable region depends on.
+
+## What the attacker controls
+The values reaching the editable region that come from the file being analysed.
+
+## Threats
+What can go wrong. Number each T-1, T-2, and so on, with the line numbers in exercise.c that show it.
+
+## Assumptions
+What later code assumes, and whether that is guaranteed on every path.
+
+Mark anything you inferred rather than observed with [INFERRED].
+
+Then append these two sections to the end of spec.md and leave every other section unchanged:
 
 ## Security requirements
-Number them SR-1, SR-2, and so on. Write each in the form "If <attacker-influenced condition>, the editable region shall <safe outcome> and shall not <unsafe action>".
+One for each threat, numbered SR-1, SR-2, and so on. Write each in the form "If <attacker-influenced condition>, the editable region shall <safe outcome> and shall not <unsafe action>", and say which threat it answers, for example "Answers T-1".
 
 ## Negative acceptance criteria
 At least one for each SR, with how it is verified: function-test, security-test, review, or not verified.
-
-Mark anything you inferred rather than observed with [INFERRED].
 ```
 
-If Copilot says it can't edit the file, ask it to print the three sections in the chat, then paste them at the end of `spec.md` yourself.
+If Copilot says it can't create or edit the files, ask it to print the sections in the chat, then paste them into the files yourself.
 
 Review what it wrote, like any AI artefact. In the **terminal**:
 
 ```bash
-sed -n '/^## Threat model/,$p' specs/001-ex1065/spec.md
+cat specs/001-ex1065/threat-model.md
+sed -n '/^## Security requirements/,$p' specs/001-ex1065/spec.md
 ```
 
 - Check every cited line in `exercise.c` says what Copilot claims.
 - Resolve or delete every `[INFERRED]` item you can't confirm.
-- Does each SR name a specific attacker-controlled condition and a specific safe outcome? Delete slogans.
+- Does every SR answer a threat, and name a specific attacker-controlled condition and a specific safe outcome? Delete slogans.
 
 ### 2.7 Clarify
 
@@ -515,7 +527,7 @@ Answer from the code, not from guesswork. If you don't know an answer, say so: i
 In Copilot Chat, paste:
 
 ```text
-/speckit-plan This is a bounded change to one C function in #file:exercise.c. Keep plan.md short, and do not create research.md, data-model.md, contracts/, or quickstart.md. Add no new functions, headers, or dependencies, and change nothing outside the editable region. Enumerate every control-flow path through the editable region and map each functional requirement and each SR to the paths that satisfy it. Reuse the function's existing error-handling conventions and cite their lines.
+/speckit-plan This is a bounded change to one C function in #file:exercise.c. Use the threat model in #file:specs/001-ex1065/threat-model.md as an input. Keep plan.md short, and do not create research.md, data-model.md, contracts/, or quickstart.md. Add no new functions, headers, or dependencies, and change nothing outside the editable region. Enumerate every control-flow path through the editable region and map each functional requirement and each SR to the paths that satisfy it. Reuse the function's existing error-handling conventions and cite their lines.
 ```
 
 <!-- VALIDATE: the plan skill follows these section constraints and does not
@@ -621,7 +633,7 @@ If a test failed, classify it before changing anything:
 | Function FAIL: doesn't compile | Implementation | The code |
 | Function FAIL: wrong behaviour | The spec missed a behaviour to preserve, **or** the code deviated from it | Check the requirements, then fix the spec or the code |
 | Security FAIL: code violates an SR | Implementation deviated from the spec | The code |
-| Security FAIL: code satisfies every SR | **The spec is incomplete.** The threat model missed something | Threat model → spec → plan → code |
+| Security FAIL: code satisfies every SR | **The spec is incomplete.** The threat model missed something | Update `threat-model.md`, then the spec → plan → code |
 
 Use `./security-debug` to locate *where* things went wrong, not to copy a fix. Express what you learn as a requirement first, then regenerate.
 
