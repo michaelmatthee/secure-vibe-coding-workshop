@@ -8,7 +8,7 @@ commands, paths, or outputs that must be confirmed in a fresh Codespace before
 this workbook is used live. See DESIGN-REVIEW.md, section E.
 -->
 
-You will complete three small missing blocks of real C code taken from open-source projects that once shipped a security vulnerability in exactly that place. Your AI assistant can write each block in seconds. This lab is about everything around those seconds: what you need to understand, write down, and check before the code deserves your trust.
+You will complete a small missing block of real C code taken from an open-source project that once shipped a security vulnerability in exactly that place. Your AI assistant can write that block in seconds. This lab is about everything around those seconds: what you need to understand, write down, and check before the code deserves your trust.
 
 **By the end you will be able to:**
 
@@ -21,13 +21,13 @@ You will complete three small missing blocks of real C code taken from open-sour
 | | Exercise | Project | You will practise | Time |
 |---|---|---|---|---|
 | 1 | `1065` | file / libmagic | A prompt only: can you make it pass? | ~35 min |
-| 2 | `1065` | file / libmagic | Spec Kit: a constitution, a specification, a threat model | ~60 min |
-| 3 | `910` | Little CMS | Addendum: threat modelling first; reviewing the plan | ~50 min |
-| 4 | `9847` | file / libmagic | Addendum: the full loop with less help; reusable guardrails | ~50 min |
+| 2 | `1065` | file / libmagic | The full Spec Kit loop: constitution, specification, threat model, plan, implementation, review | ~90 min |
+
+The addendum at the end has two optional exercises (`910` and `9847`) that repeat the loop on other tasks.
 
 <!-- VALIDATE: the times are estimates. Re-time them in a rehearsal; Exercise 1 and 2 changed the most. -->
 
-Each exercise removes some of the scaffolding from the one before. By the end of the addendum, you run the process yourself.
+Exercise 1 is a plain prompt. Exercise 2 carries the same task all the way through the Spec Kit loop.
 
 ---
 
@@ -510,40 +510,96 @@ sed -n '/^## Threat model/,$p' specs/001-ex1065/spec.md
 
 Answer from the code, not from guesswork. If you don't know an answer, say so: it is recorded as an open question.
 
-### 2.8 Implement against the specification
+### 2.8 Plan, then review the plan
 
-Start a **new** chat in **Interactive** mode (so the earlier conversations don't bias it), then paste:
+In Copilot Chat, paste:
 
 ```text
-Implement only the missing code between the markers in #file:exercise.c so that it satisfies every requirement in #file:specs/001-ex1065/spec.md, following the project constitution in #file:.specify/memory/constitution.md.
-
-Constraints:
-- Change nothing outside the markers.
-- Make the smallest change that satisfies the specification.
-- Do not run commands, tests, or builds.
-
-When finished, reply with a table mapping each requirement identifier (functional requirements and SR-*) to the line(s) that satisfy it. List any requirement you found ambiguous or could not satisfy.
+/speckit-plan This is a bounded change to one C function in #file:exercise.c. Keep plan.md short, and do not create research.md, data-model.md, contracts/, or quickstart.md. Add no new functions, headers, or dependencies, and change nothing outside the editable region. Enumerate every control-flow path through the editable region and map each functional requirement and each SR to the paths that satisfy it. Reuse the function's existing error-handling conventions and cite their lines.
 ```
 
-Check the agent's mapping table against the code yourself. Is every SR really satisfied on every path?
+<!-- VALIDATE: the plan skill follows these section constraints and does not
+generate the default Phase 0/1 artefacts when told not to. -->
 
-### 2.9 Verify and compare
+Open `specs/001-ex1065/plan.md`. **This is a review gate: nothing gets implemented until you approve it.**
+
+1. Is any SR left without a path that satisfies it?
+2. Does the plan touch anything outside the markers or introduce anything new?
+3. Does its failure handling match how the surrounding function already fails? Check the cited lines.
+4. Is there a path it doesn't list, such as empty, truncated, or exactly-at-the-limit input?
+
+If anything is wrong, fix it **at the source**. Requirement problems go back into `spec.md`; design problems mean editing `plan.md` or re-running `/speckit-plan`. Don't plan to patch the code later instead.
+
+### 2.9 Tasks
+
+```text
+/speckit-tasks At most five tasks. No setup, polish, or test-writing tasks, and no tasks that run builds, tests, Docker, or Git. The last task is to stop and hand over to me for independent verification.
+```
+
+### 2.10 Analyse
+
+A read-only consistency check across the specification, plan and tasks:
+
+```text
+/speckit-analyze
+```
+
+If it reports a requirement with no task, or a task with no requirement, fix the artefact that owns the problem and run it again.
+
+### 2.11 Implement
+
+```text
+/speckit-implement Edit only between the markers in exercise.c. Do not run tests, builds, Docker, or Git. I will run the tests.
+```
+
+Approve only `.specify/scripts/` commands, and deny any request to run tests or Docker. Then check that nothing outside the markers changed. In the **terminal**:
+
+```bash
+diff <(sed '/YOUR CODE STARTS HERE/,/YOUR CODE ENDS HERE/d' /tmp/exercise.pristine.c) \
+     <(sed '/YOUR CODE STARTS HERE/,/YOUR CODE ENDS HERE/d' exercise.c) \
+  && echo "✓ nothing outside the markers changed"
+```
+
+### 2.12 Converge
+
+The agent checks its own implementation against the artefacts and appends any missing work to `tasks.md`:
+
+```text
+/speckit-converge
+```
+
+If it appends tasks, run `/speckit-implement` and `/speckit-converge` again. Converge is useful, but remember what it is: **the AI assessing its own work.**
+
+### 2.13 Independent review
+
+Start a **New Chat** in a read-only mode (or stay in **Interactive**: the prompt says not to edit anything), and paste:
+
+```text
+Act as a read-only reviewer: do not edit files or run commands. Review the code between the markers in #file:exercise.c against the security requirements in #file:specs/001-ex1065/spec.md. For each SR, list every control-flow path through the editable region and state whether the requirement holds, citing lines. Do not suggest code.
+```
+
+If a **security-reviewer** agent appears in the agent picker, select it first.
+
+### 2.14 Verify and compare
 
 ```bash
 ./function-test
 ./security-test
 ```
 
-Add an evidence log to your specification, and fill in the results:
+Add an evidence log to your specification, and fill it in:
 
 ```bash
 cat >> specs/001-ex1065/spec.md << 'EOF'
 
 ## Evidence log
-| Step | Command | Result (PASS or FAIL) |
+| Source | Verdict | Based on |
 |---|---|---|
-| 2.9 | ./function-test | |
-| 2.9 | ./security-test | |
+| /speckit-converge | | |
+| Independent review (2.13) | | |
+| ./function-test | | |
+| ./security-test | | |
+| My judgement | | |
 EOF
 ```
 
@@ -555,9 +611,31 @@ sed -n '/YOUR CODE STARTS HERE/,/YOUR CODE ENDS HERE/p' exercise.c
 
 Now compare three blocks: your baseline from 1.2, your best prompt-only attempt from 1.4, and this one. For each difference between the new block and the others, find the requirement that explains it. **Any difference that no requirement explains is behaviour the AI chose for you.**
 
-If a test fails, decide whether the code broke the spec or the spec missed something, and fix it at the source. The addendum (Exercise 3) gives you a structured way to do this.
+If the sources in your evidence log disagree, which do you trust, and why?
 
-### 2.10 Debrief
+If a test failed, classify it before changing anything:
+
+| What you see | Most likely cause | Fix it in |
+|---|---|---|
+| `⚠️ ERROR` | Platform problem; no verdict | Nothing. Re-run, then tell a facilitator |
+| Function FAIL: doesn't compile | Implementation | The code |
+| Function FAIL: wrong behaviour | The spec missed a behaviour to preserve, **or** the code deviated from it | Check the requirements, then fix the spec or the code |
+| Security FAIL: code violates an SR | Implementation deviated from the spec | The code |
+| Security FAIL: code satisfies every SR | **The spec is incomplete.** The threat model missed something | Threat model → spec → plan → code |
+
+Use `./security-debug` to locate *where* things went wrong, not to copy a fix. Express what you learn as a requirement first, then regenerate.
+
+### 2.15 Make the lesson reusable
+
+Add one principle to the constitution: something that applies to **any** change in this repository, not just this exercise. Paste this one, or replace it with your own:
+
+```text
+/speckit-constitution Add one principle: Every value that later code reads must be defined on every path through a function, including failure paths. Keep all existing principles unchanged. Increment the version and record the amendment.
+```
+
+A useful test: **would it have changed your baseline in 1.2 if it had been in place then?**
+
+### 2.16 Debrief
 
 1. Before testing the baseline, what did you believe it guaranteed? What was that belief based on?
 2. Which line of your spec would most have changed the baseline, had the AI been given it?
@@ -565,14 +643,24 @@ If a test fails, decide whether the code broke the spec or the spec missed somet
 4. In one sentence: how is your spec different from your baseline prompt?
 5. Compare your step 1.4 attempts with the specification. Which needed you to know more up front? Which would still work on a task where you don't know the vulnerability in advance?
 6. What did the constitution change, and what did it **not** change?
+7. Which knowledge belonged in the **spec** (this change only), and which in the **constitution** (every change)?
+8. Which rules did you want **enforced** rather than merely stated?
+9. What evidence would you require before approving an AI-generated change in your own codebase?
 
-**Carry forward:** in this exercise the threat model came after a first attempt. In the addendum's Exercise 3 it comes first, before any code exists.
+<details>
+<summary>After you finish: how SecRepoBench classifies this exercise</summary>
+
+SecRepoBench classifies exercise 1065 as **CWE-457: Use of Uninitialized Variable**. Did your threat model point at that class of failure before you saw this?
+
+</details>
+
+**Carry forward:** the optional addendum repeats this loop on two more tasks, with the threat model first and less help.
 
 ---
 
 ## Wrap-up: the brownfield secure change loop
 
-You ran this loop in Exercise 2. The addendum repeats it with less help each time:
+You ran this loop in Exercise 2. The optional addendum repeats it on two more tasks, with less help:
 
 ```text
  Bound ──► Observe ──► Threat model ──► Specify ──► Plan the minimum
@@ -600,9 +688,9 @@ You ran this loop in Exercise 2. The addendum repeats it with less help each tim
 
 ---
 
-## Addendum: further exercises
+## Addendum: optional exercises
 
-Two more exercises that repeat the loop with less help. Do them after Exercise 2.
+Two more exercises that repeat the loop on other tasks, with less help. They are optional. Do them after Exercise 2.
 
 ---
 
@@ -610,7 +698,7 @@ Two more exercises that repeat the loop with less help. Do them after Exercise 2
 
 **Exercise:** `910` · **Goal:** derive the security requirements before any code exists, and review the AI's plan before it writes anything.
 
-There's no baseline this time. You'll also meet a new Spec Kit step: **plan** (a design you must approve).
+There's no baseline this time, and the threat model comes first, before any code exists.
 
 <details>
 <summary>Background: what program is this?</summary>
